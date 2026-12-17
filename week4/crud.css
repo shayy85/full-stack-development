@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  padding-top: 48px;
+  min-height: 100vh;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 12px;
+  color: #000;
+  background:
+    radial-gradient(640px 420px at 12% 18%, rgba(110,140,255,.55), transparent 70%),
+    radial-gradient(720px 520px at 88% 78%, rgba(0,205,255,.32), transparent 70%),
+    #0a14c8;
+  background-attachment: fixed;
+}
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px 48px; }
+main > .window { margin-bottom: 20px; }
+.narrow { max-width: 560px; }
+
+/* glass windows */
+.window {
+  position: relative;
+  background: rgba(192,192,192,.62);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset -1px -1px #0a0a0a, inset 1px 1px rgba(255,255,255,.85),
+    inset -2px -2px grey, inset 2px 2px #dfdfdf,
+    6px 6px 0 rgba(0,0,20,.28);
+}
+.window.draggable > .title-bar { cursor: move; touch-action: none; user-select: none; }
+.title-bar-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.window.collapsed > .window-body,
+.window.collapsed > .status-bar { display: none; }
+
+/* top bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 5000;
+  display: flex; align-items: center; gap: 6px; padding: 0 8px;
+  background: rgba(192,192,192,.55);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 2px 0 rgba(0,0,20,.3);
+}
+.brand { font-weight: bold; letter-spacing: 2px; margin-right: 10px; }
+.clock {
+  margin-left: auto; padding: 3px 12px; background: rgba(255,255,255,.35);
+  box-shadow: inset 1px 1px grey, inset -1px -1px #fff;
+}
+
+/* link buttons that look like 98.css buttons */
+a.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-width: 75px; min-height: 23px; padding: 0 12px;
+  color: #222; text-decoration: none; background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+}
+a.btn:active, a.btn.current {
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
+  font-weight: bold;
+}
+
+/* search */
+.searchbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.searchbar input[type="text"] { flex: 1 1 200px; }
+
+/* course cards */
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px; align-items: start; margin-bottom: 24px;
+}
+.thumb { display: block; width: 100%; height: 150px; object-fit: cover; }
+.sunken-panel { padding: 0; }
+.noimg { height: 150px; display: flex; align-items: center; justify-content: center; color: #666; background: #fff; }
+.desc {
+  margin: 10px 0; display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;
+}
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.pages { display: flex; flex-wrap: wrap; gap: 6px; }
+.pages a.btn { min-width: 32px; }
+
+/* forms */
+form .field-row-stacked { margin-bottom: 12px; }
+input[type="file"] { font: inherit; max-width: 100%; }
+small { color: #333; }
+.formactions { display: flex; gap: 8px; align-items: center; }
+.errorbox { margin-bottom: 14px; }
+.errorbox > .title-bar { background: linear-gradient(90deg, #8b0000, #e04040); }
+.errorbox ul { margin: 0; padding-left: 18px; }
+
+/* delete confirm */
+.confirm { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.warn-icon {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f5d000;
+  border: 2px solid #222; font-weight: bold; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
